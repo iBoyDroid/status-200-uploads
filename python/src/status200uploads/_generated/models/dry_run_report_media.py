@@ -14,7 +14,8 @@ class DryRunReportMedia:
     """
     Attributes:
         count (int):
-        type_ (None | str):
+        type_ (None | str): text, image or video; document for a LinkedIn document post (one PDF as the post's only
+            file: a check named document says whether it would go out).
         from_ (str):
     """
 

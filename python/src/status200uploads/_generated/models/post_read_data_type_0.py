@@ -30,7 +30,8 @@ class PostReadDataType0:
             whose error_message starts "Instagram published this post." is live: it becomes success, and the link is added
             when Instagram gives it (never for a Story).
         done (bool): True once it will not change by itself.
-        media_type (None | str):
+        media_type (None | str): image, video or text; document for a LinkedIn document post (one PDF, which LinkedIn
+            shows page by page).
         publish_id (None | str): The network's own id.
         permalink (None | str):
         error_message (None | str):

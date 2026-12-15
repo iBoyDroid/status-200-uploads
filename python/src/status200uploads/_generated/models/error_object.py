@@ -48,6 +48,8 @@ class ErrorObject:
                 takes no video here (Pinterest).
             max_image_bytes (int | None | Unset): MEDIA_TOO_LARGE - the network's image limit; null when the network takes
                 no image (YouTube).
+            max_document_bytes (int | Unset): MEDIA_TOO_LARGE of a LinkedIn document post's PDF - the largest PDF taken
+                here, 52,428,800 bytes (50 MB); LinkedIn itself takes documents up to 100 MB and 300 pages.
             parameter (str | Unset): The reads' 400 - which parameter.
             started_at (str | Unset):
             first_used_at (str | Unset):
@@ -91,6 +93,7 @@ class ErrorObject:
     limits_url: str | Unset = UNSET
     max_video_bytes: int | None | Unset = UNSET
     max_image_bytes: int | None | Unset = UNSET
+    max_document_bytes: int | Unset = UNSET
     parameter: str | Unset = UNSET
     started_at: str | Unset = UNSET
     first_used_at: str | Unset = UNSET
@@ -172,6 +175,8 @@ class ErrorObject:
         else:
             max_image_bytes = self.max_image_bytes
 
+        max_document_bytes = self.max_document_bytes
+
         parameter = self.parameter
 
         started_at = self.started_at
@@ -252,6 +257,8 @@ class ErrorObject:
             field_dict["max_video_bytes"] = max_video_bytes
         if max_image_bytes is not UNSET:
             field_dict["max_image_bytes"] = max_image_bytes
+        if max_document_bytes is not UNSET:
+            field_dict["max_document_bytes"] = max_document_bytes
         if parameter is not UNSET:
             field_dict["parameter"] = parameter
         if started_at is not UNSET:
@@ -358,6 +365,8 @@ class ErrorObject:
 
         max_image_bytes = _parse_max_image_bytes(d.pop("max_image_bytes", UNSET))
 
+        max_document_bytes = d.pop("max_document_bytes", UNSET)
+
         parameter = d.pop("parameter", UNSET)
 
         started_at = d.pop("started_at", UNSET)
@@ -408,6 +417,7 @@ class ErrorObject:
             limits_url=limits_url,
             max_video_bytes=max_video_bytes,
             max_image_bytes=max_image_bytes,
+            max_document_bytes=max_document_bytes,
             parameter=parameter,
             started_at=started_at,
             first_used_at=first_used_at,

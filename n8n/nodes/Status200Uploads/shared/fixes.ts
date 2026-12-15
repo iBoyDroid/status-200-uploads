@@ -44,6 +44,10 @@ export const FIX_TEXT: Record<string, string> = {
 	skool_rejected:
 		'Skool refused the post, for the reason in the message. Change what it names, then send it again.',
 	category_required: 'This Skool group needs a category: set Label ID under Skool Options.',
+	document_linkedin_only: 'Nothing was posted, for the reason in the message.',
+	document_alone: 'Nothing was posted, for the reason in the message.',
+	document_upload_first: 'Nothing was posted, for the reason in the message.',
+	document_title_required: 'Nothing was posted, for the reason in the message.',
 	// 400 of Media: Import From URL, a share link that cannot give one file
 	link_not_public:
 		'Share the file with "Anyone with the link" and import its whole link (a Dropbox link keeps its ?rlkey= part).',
@@ -82,6 +86,7 @@ export const FIX_TEXT: Record<string, string> = {
 	forbidden: 'The network refused this for the profile, for the reason in the message.',
 	plan_limit_reached:
 		'Your plan does not include share links. Upgrade at the address below, or import a public URL of the file itself, which works on every plan.',
+	documents_not_enabled: 'Nothing was posted, for the reason in the message.',
 	// 404
 	media_not_found:
 		'No imported file with this ID on your account. Import the file again with Media: Import From URL (files are kept for 7 days).',
@@ -104,6 +109,9 @@ export const FIX_TEXT: Record<string, string> = {
 	// 413
 	MEDIA_TOO_LARGE:
 		'The file is larger than this network accepts. Send a smaller file (the limits are at the address below).',
+	// 415
+	not_a_pdf: 'Nothing was posted, for the reason in the message.',
+	document_as_image: 'Nothing was posted, for the reason in the message.',
 	// 422
 	media_failed:
 		'The import of this file did not finish. Import it again with Media: Import From URL.',
@@ -115,6 +123,7 @@ export const FIX_TEXT: Record<string, string> = {
 	photo_too_large_to_resize:
 		'The photo is larger than TikTok takes, and no smaller copy can be made of it. Save it as a JPEG of at most 1080 x 1920 pixels (1920 x 1080 when wide), then send the post again.',
 	photo_conversion_failed: 'The photo could not be converted for TikTok. Send it as a JPEG.',
+	document_processing_failed: 'Nothing was posted, for the reason in the message.',
 	// 429
 	rate_limited:
 		'Too many requests in a short time: one post per network every 20 seconds per account, one import every 20 seconds, 60 reads a minute. Space the items out (Batching under Request Options) or raise Max Wait.',

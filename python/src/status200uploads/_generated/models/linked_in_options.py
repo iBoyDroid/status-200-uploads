@@ -16,17 +16,26 @@ class LinkedInOptions:
     """
     Attributes:
         text (str | Unset): Overrides content.text for LinkedIn.
-        carousel (bool | Unset): Not supported; not used, and named in warnings.
-        carousel_name (str | Unset): Not supported; not used, and named in warnings.
+        title (str | Unset): The title of a LinkedIn document post, where LinkedIn documents are switched on for your
+            account: one PDF from your media library (its file id in content.mediaID) as the post's only file, which
+            LinkedIn shows page by page, the swipeable post people call a carousel. Required for a document post (400
+            document_title_required without it). A title over 400 characters is cut to its first 400, and a title_shortened
+            warning says so. On any other LinkedIn post it is not used, and a field_not_used warning says so.
+        carousel (bool | Unset): Not used, and named in warnings. A swipeable LinkedIn post is a document post: one PDF
+            with post.linkedin.title, where LinkedIn documents are switched on for your account.
+        carousel_name (str | Unset): Not used, and named in warnings (see carousel).
     """
 
     text: str | Unset = UNSET
+    title: str | Unset = UNSET
     carousel: bool | Unset = UNSET
     carousel_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         text = self.text
+
+        title = self.title
 
         carousel = self.carousel
 
@@ -37,6 +46,8 @@ class LinkedInOptions:
         field_dict.update({})
         if text is not UNSET:
             field_dict["text"] = text
+        if title is not UNSET:
+            field_dict["title"] = title
         if carousel is not UNSET:
             field_dict["carousel"] = carousel
         if carousel_name is not UNSET:
@@ -49,12 +60,15 @@ class LinkedInOptions:
         d = dict(src_dict)
         text = d.pop("text", UNSET)
 
+        title = d.pop("title", UNSET)
+
         carousel = d.pop("carousel", UNSET)
 
         carousel_name = d.pop("carouselName", UNSET)
 
         linked_in_options = cls(
             text=text,
+            title=title,
             carousel=carousel,
             carousel_name=carousel_name,
         )

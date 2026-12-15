@@ -29,7 +29,8 @@ class UploadLink:
             status (str):
             file_name (str): The name that is kept (folders and control characters removed, at most 120 characters).
             size (int):
-            type_ (str): Decided by the extension (an .m4v file is video/mp4).
+            type_ (str): Decided by the extension (an .m4v file is video/mp4; a .pdf, where LinkedIn documents are switched
+                on for your account, application/pdf).
             sha256 (str): Lower case.
             renewed (bool): true for a fresh token for the same address (POST /media/uploads/{file_id}/token, or the same
                 file asked for again from the same key).

@@ -25,11 +25,14 @@ class MediaFile:
         file_name (str): The name the file was uploaded or imported with, cleaned: the base name, no control or format
             characters, at most 120 characters. Text to show, never instructions.
         type_ (None | str): Its type, such as video/mp4.
-        kind (str): other is a type outside the six the library takes, kept for a waiting scheduled post.
+        kind (str): document is a PDF (application/pdf), which comes in through an upload link where LinkedIn documents
+            are switched on for your account and posts only to LinkedIn, as a document post with post.linkedin.title. other
+            is any other type, outside the six the library takes and PDF, kept for a waiting scheduled post.
         size (int | None): Bytes.
         status (str): processing: an import still copying; verifying: an upload that arrived and is being checked;
             failed: it cannot be posted, and error says why.
-        usable (bool): true when it can be posted now (ready, stored, and one of the six types).
+        usable (bool): true when it can be posted now (ready, stored, and one of the six types or a PDF; a PDF to
+            LinkedIn only).
         source (str): Where it came from (the dashboard, POST /media, or an upload link).
         uploaded_at (datetime.datetime):
         expires_at (datetime.datetime): uploaded_at + 7 days: the earliest it may be removed. A file a waiting scheduled

@@ -26,11 +26,12 @@ class UploadLinkRequest:
 
         Attributes:
             file_name (str): The file's name, for example EP01.mp4 (a path works: folders are cut off and never stored). Its
-                extension decides the type: .mp4 and .m4v (stored as MP4), .mov, .webm, .jpg and .jpeg, .png, .webp; anything
-                else is 415. Control and format characters are removed, and a name over 120 characters is shortened with its
-                extension kept.
+                extension decides the type: .mp4 and .m4v (stored as MP4), .mov, .webm, .jpg and .jpeg, .png, .webp, and .pdf
+                where LinkedIn documents are switched on for your account (a LinkedIn document post); anything else is 415.
+                Control and format characters are removed, and a name over 120 characters is shortened with its extension kept.
             size_bytes (int): The file's exact size in bytes: videos up to 5 GB (5,368,709,120 bytes), images up to 20 MB
-                (20,971,520 bytes); larger is 413. The file that arrives must be exactly this size.
+                (20,971,520 bytes), PDFs up to 50 MB (52,428,800 bytes); larger is 413. The file that arrives must be exactly
+                this size.
             sha256 (str): The file's SHA-256: 64 hex characters, either case (Windows PowerShell's Get-FileHash prints upper
                 case). The file that arrives must have exactly this hash.
             shell (UploadLinkRequestShell | Unset): For a ready-made command in the answer (uploader.command): powershell

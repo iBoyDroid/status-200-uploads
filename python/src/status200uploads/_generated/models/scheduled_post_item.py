@@ -28,7 +28,7 @@ class ScheduledPostItem:
             the same time on the next day (waiting), so this post reads as what went out (success when the rest did), and
             each result that went out carries a moved_to_next_day notice whose scheduled_post_id names that post.
         done (bool):
-        media_type (None | str):
+        media_type (None | str): As on a post; document for a LinkedIn document post.
         at (datetime.datetime | None):
         scheduled_for (datetime.datetime | None):
         created_at (datetime.datetime | None):

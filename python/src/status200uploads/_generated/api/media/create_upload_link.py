@@ -134,6 +134,13 @@ def sync_detailed(
     and put in the media library; the file_id then goes in post.content.mediaID like an imported file's.
     Nothing is public before that check.
 
+    A PDF, where LinkedIn documents are switched on for your account: a file_name ending in .pdf makes a
+    link for a PDF of up to 50 MB (52,428,800 bytes), and the check also makes sure its first bytes are
+    a PDF's. It posts only to LinkedIn, as a document post: its file_id in post.content.mediaID as the
+    post's only file, with post.linkedin.title. PowerPoint, Word and Keynote files are not taken: save
+    them as a PDF first. Where LinkedIn documents are not switched on for your account, a .pdf is 415
+    like any other type.
+
     With your own TUS client: HEAD upload.url for its Upload-Offset, then PATCH pieces of exactly
     chunk_size bytes (6 MiB; the last one shorter) from that offset, each with x-signature
     (upload.token), Tus-Resumable 1.0.0, Upload-Offset and Content-Type application/offset+octet-stream;
@@ -196,6 +203,13 @@ def sync(
     and put in the media library; the file_id then goes in post.content.mediaID like an imported file's.
     Nothing is public before that check.
 
+    A PDF, where LinkedIn documents are switched on for your account: a file_name ending in .pdf makes a
+    link for a PDF of up to 50 MB (52,428,800 bytes), and the check also makes sure its first bytes are
+    a PDF's. It posts only to LinkedIn, as a document post: its file_id in post.content.mediaID as the
+    post's only file, with post.linkedin.title. PowerPoint, Word and Keynote files are not taken: save
+    them as a PDF first. Where LinkedIn documents are not switched on for your account, a .pdf is 415
+    like any other type.
+
     With your own TUS client: HEAD upload.url for its Upload-Offset, then PATCH pieces of exactly
     chunk_size bytes (6 MiB; the last one shorter) from that offset, each with x-signature
     (upload.token), Tus-Resumable 1.0.0, Upload-Offset and Content-Type application/offset+octet-stream;
@@ -252,6 +266,13 @@ async def asyncio_detailed(
     POST /media/uploads/{file_id}/complete has it checked (exact size, type, first bytes and SHA-256)
     and put in the media library; the file_id then goes in post.content.mediaID like an imported file's.
     Nothing is public before that check.
+
+    A PDF, where LinkedIn documents are switched on for your account: a file_name ending in .pdf makes a
+    link for a PDF of up to 50 MB (52,428,800 bytes), and the check also makes sure its first bytes are
+    a PDF's. It posts only to LinkedIn, as a document post: its file_id in post.content.mediaID as the
+    post's only file, with post.linkedin.title. PowerPoint, Word and Keynote files are not taken: save
+    them as a PDF first. Where LinkedIn documents are not switched on for your account, a .pdf is 415
+    like any other type.
 
     With your own TUS client: HEAD upload.url for its Upload-Offset, then PATCH pieces of exactly
     chunk_size bytes (6 MiB; the last one shorter) from that offset, each with x-signature
@@ -312,6 +333,13 @@ async def asyncio(
     POST /media/uploads/{file_id}/complete has it checked (exact size, type, first bytes and SHA-256)
     and put in the media library; the file_id then goes in post.content.mediaID like an imported file's.
     Nothing is public before that check.
+
+    A PDF, where LinkedIn documents are switched on for your account: a file_name ending in .pdf makes a
+    link for a PDF of up to 50 MB (52,428,800 bytes), and the check also makes sure its first bytes are
+    a PDF's. It posts only to LinkedIn, as a document post: its file_id in post.content.mediaID as the
+    post's only file, with post.linkedin.title. PowerPoint, Word and Keynote files are not taken: save
+    them as a PDF first. Where LinkedIn documents are not switched on for your account, a .pdf is 415
+    like any other type.
 
     With your own TUS client: HEAD upload.url for its Upload-Offset, then PATCH pieces of exactly
     chunk_size bytes (6 MiB; the last one shorter) from that offset, each with x-signature

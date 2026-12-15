@@ -172,7 +172,16 @@ paths:
             address that cannot be fetched because it redirects more than 5 times or is not a public web
             address, not an image or a video, or empty), and Skool's own refusal of a file is
             skool_rejected; nothing was posted and the message names the file.
-          x-error-codes: [bad_request, api_error, scheduled_for_invalid, youtube_tags_too_long, idempotency_key_invalid, profile_name_ambiguous, pinterest_board_required, media_wrong_for_post_type, options_outside_post, media_not_available, video_size_unknown, no_container, no_publish_id, pinterest_sandbox_board, pinterest_rejected, x_rejected, skool_rejected, category_required]
+
+
+            A post with a PDF (a file stored as a PDF, or a .pdf address) is refused before anything is
+            sent when it is not a LinkedIn document post: document_linkedin_only (a PDF to any network but
+            LinkedIn; a PDF posts only to LinkedIn), document_alone (a PDF with another file, or two PDFs),
+            document_upload_first (the PDF is not a file of your own media library: upload it first, then
+            send its file id), document_title_required (no post.linkedin.title). Where LinkedIn documents
+            are switched on for your account, one PDF from your media library, as the post's only file,
+            with post.linkedin.title, goes to LinkedIn as a document post.
+          x-error-codes: [bad_request, api_error, scheduled_for_invalid, youtube_tags_too_long, idempotency_key_invalid, profile_name_ambiguous, pinterest_board_required, media_wrong_for_post_type, options_outside_post, media_not_available, video_size_unknown, no_container, no_publish_id, pinterest_sandbox_board, pinterest_rejected, x_rejected, skool_rejected, category_required, document_linkedin_only, document_alone, document_upload_first, document_title_required]
           content:
             application/json:
               schema:
@@ -202,8 +211,9 @@ paths:
           description: >-
             account_not_found (error.profiles lists yours), plan_required (Skool needs Beginner or
             higher, X needs the X add-on; error.required, error.platform, error.upgrade_url), or the
-            network's own refusal.
-          x-error-codes: [account_not_found, plan_required, pinterest_rejected, x_rejected, forbidden]
+            network's own refusal. documents_not_enabled: a LinkedIn PDF document post from an account
+            where LinkedIn documents are not switched on; nothing was sent.
+          x-error-codes: [account_not_found, plan_required, pinterest_rejected, x_rejected, forbidden, documents_not_enabled]
           content:
             application/json:
               schema:
@@ -234,8 +244,23 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '413':
-          description: The file is larger than the chosen network accepts. Nothing was sent to it.
+          description: >-
+            The file is larger than the chosen network accepts. Nothing was sent to it. The PDF of a
+            LinkedIn document post is taken up to 50 MB (52,428,800 bytes) here; a larger one carries
+            error.max_document_bytes.
           x-error-codes: [MEDIA_TOO_LARGE]
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '415':
+          description: >-
+            A file LinkedIn cannot get as it was sent; nothing was sent to LinkedIn. not_a_pdf: the file
+            of a LinkedIn document post is not really a PDF (its first bytes are another kind of file's).
+            document_as_image: a file sent to LinkedIn as an image (an address that does not end in .pdf)
+            is a PDF; a PDF posts to LinkedIn only as a document post, from your media library with
+            post.linkedin.title.
+          x-error-codes: [not_a_pdf, document_as_image]
           content:
             application/json:
               schema:
@@ -246,7 +271,9 @@ paths:
             another body), a TikTok photo that cannot be sent as JPEG or made smaller to TikTok's 1080 x 1920, or the network's own 422.
             A TikTok photo refusal names the photo in error.photo (counting from 1) and is answered before
             anything is sent; the limits and the messages are at https://status200uploads.com/docs/api#tiktok-photos.
-          x-error-codes: [media_failed, idempotency_key_reused, photo_format_not_supported, photo_too_large_to_convert, photo_too_large_to_resize, photo_conversion_failed, pinterest_rejected, x_rejected]
+            document_processing_failed: LinkedIn could not process the PDF of a document post, so it was
+            not posted.
+          x-error-codes: [media_failed, idempotency_key_reused, photo_format_not_supported, photo_too_large_to_convert, photo_too_large_to_resize, photo_conversion_failed, pinterest_rejected, x_rejected, document_processing_failed]
           content:
             application/json:
               schema:
@@ -671,7 +698,10 @@ paths:
             them (HEIC, AVIF and M4A included). Nothing is imported: convert the file first, or link
             the file itself. A shared file of another type names the file in file_name when the
             provider sends its name; the message of a URL that is a page
-            adds that a share link works too on the paid plans.
+            adds that a share link works too on the paid plans. A PDF is not imported either; where
+            LinkedIn documents are switched on for your account its message says that PDFs are taken for
+            LinkedIn through upload links for now, on paid plans (an app that runs commands, or POST
+            /api/v2/media/uploads), and that URL import takes images and videos.
           content:
             application/json:
               schema:
@@ -821,7 +851,8 @@ paths:
 
   /media/uploads:
     description: >-
-      Upload links (paid plans): send one image or video from a computer straight to storage, then
+      Upload links (paid plans): send one image or video (or, where LinkedIn documents are switched on
+      for your account, one PDF for a LinkedIn document post) from a computer straight to storage, then
       have it checked and put in your media library. POST makes a link; the other upload-link
       endpoints are under this path. OPTIONS answers 204 with CORS only.
       Every answer of the upload-link endpoints carries Cache-Control private, no-store (a link
@@ -845,6 +876,14 @@ paths:
         checked (exact size, type, first bytes and SHA-256) and put in the media library; the
         file_id then goes in post.content.mediaID like an imported file's. Nothing is public before
         that check.
+
+
+        A PDF, where LinkedIn documents are switched on for your account: a file_name ending in .pdf
+        makes a link for a PDF of up to 50 MB (52,428,800 bytes), and the check also makes sure its first
+        bytes are a PDF's. It posts only to LinkedIn, as a document post: its file_id in
+        post.content.mediaID as the post's only file, with post.linkedin.title. PowerPoint, Word and
+        Keynote files are not taken: save them as a PDF first. Where LinkedIn documents are not switched
+        on for your account, a .pdf is 415 like any other type.
 
 
         With your own TUS client: HEAD upload.url for its Upload-Offset, then PATCH pieces of
@@ -972,7 +1011,10 @@ paths:
           description: >-
             plan_limit_reached: uploading from a computer needs a paid plan (error.plan,
             error.upgrade_url): Free or an unknown plan. Upload the file in the dashboard
-            (Media) instead, or upgrade. account_being_deleted: this account is being deleted.
+            (Media) instead, or upgrade. A PDF (where LinkedIn documents are switched on for your
+            account) has its own words: LinkedIn PDF documents come in through upload links, on paid plans
+            (Beginner or higher) for now; the dashboard takes no PDF. account_being_deleted: this account
+            is being deleted.
           x-error-codes: [plan_limit_reached, account_being_deleted]
           content:
             application/json:
@@ -1015,7 +1057,9 @@ paths:
         '413':
           description: >-
             media_too_large: larger than the largest file, videos 5 GB (5,368,709,120 bytes) and
-            images 20 MB (error.size_bytes, error.max_bytes). Nothing was reserved.
+            images 20 MB (error.size_bytes, error.max_bytes), and PDFs 50 MB (52,428,800 bytes) where
+            LinkedIn documents are switched on for your account (LinkedIn itself takes up to 100 MB).
+            Nothing was reserved.
           x-error-codes: [media_too_large]
           content:
             application/json:
@@ -1024,8 +1068,9 @@ paths:
         '415':
           description: >-
             unsupported_media_type: file_name's extension is not one of the types taken (.mp4 and
-            .m4v, .mov, .webm, .jpg and .jpeg, .png, .webp). Convert the file first. Nothing was
-            reserved.
+            .m4v, .mov, .webm, .jpg and .jpeg, .png, .webp, and .pdf where LinkedIn documents are switched
+            on for your account). Convert the file first; where LinkedIn documents are switched on, the
+            message names a PowerPoint, Word or Keynote file as one: save it as a PDF. Nothing was reserved.
           x-error-codes: [unsupported_media_type]
           content:
             application/json:
@@ -1236,7 +1281,11 @@ paths:
         calling it again is harmless (a ready upload answers 200 again).
       responses:
         '200':
-          description: Ready. The file is in the media library, kept 7 days like every library file (and until a scheduled post that uses it goes out).
+          description: >-
+            Ready. The file is in the media library, kept 7 days like every library file (and until a
+            scheduled post that uses it goes out). For a PDF the message says to publish it to LinkedIn
+            with this file_id and a title (post.linkedin.title): a PDF posts only to LinkedIn, as a document
+            post.
           content:
             application/json:
               schema:
@@ -1299,7 +1348,8 @@ paths:
             upload_rejected: the file that arrived is not the one that was announced, and it was
             deleted (error.reason sha256 or size: measure the file again and make a new link with the
             new values, and do not upload it again when they are the same; type or content: it is not
-            really a file of its type, convert it; replaced, conflict or gone: make a new link).
+            really a file of its type, convert it; replaced, conflict or gone: make a new link). A PDF
+            whose first bytes are not a PDF's is content: renaming a file does not make it a PDF.
             upload_failed: it could not be checked within 24 hours because of a problem on our side
             (error.reason unverifiable); we were alerted. Make a new link.
           x-error-codes: [upload_rejected, upload_failed]
@@ -1469,7 +1519,9 @@ paths:
             address, refused by its host, at an address that cannot be fetched because it redirects more
             than 5 times or is not a public web address, not an image or a video, or empty), and Skool's
             own refusal of a file is skool_rejected; nothing was posted and the message names the file.
-          x-error-codes: [api_error, bad_request, scheduled_for_invalid, youtube_tags_too_long, idempotency_key_invalid, profile_name_ambiguous, pinterest_board_required, media_wrong_for_post_type, options_outside_post, media_not_available, video_size_unknown, no_container, no_publish_id, pinterest_sandbox_board, pinterest_rejected, x_rejected, skool_rejected, category_required]
+            A post with a PDF that is not a LinkedIn document post is refused as on /api/v2/posts:
+            document_linkedin_only, document_alone, document_upload_first, document_title_required.
+          x-error-codes: [api_error, bad_request, scheduled_for_invalid, youtube_tags_too_long, idempotency_key_invalid, profile_name_ambiguous, pinterest_board_required, media_wrong_for_post_type, options_outside_post, media_not_available, video_size_unknown, no_container, no_publish_id, pinterest_sandbox_board, pinterest_rejected, x_rejected, skool_rejected, category_required, document_linkedin_only, document_alone, document_upload_first, document_title_required]
           content:
             application/json:
               schema:
@@ -1489,8 +1541,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/OlderErrorResponse'
         '403':
-          description: plan_required, or the network's own refusal.
-          x-error-codes: [plan_required, pinterest_rejected, x_rejected, forbidden]
+          description: >-
+            plan_required, or the network's own refusal. documents_not_enabled as on /api/v2/posts: a
+            LinkedIn PDF document post from an account where LinkedIn documents are not switched on.
+          x-error-codes: [plan_required, pinterest_rejected, x_rejected, forbidden, documents_not_enabled]
           content:
             application/json:
               schema:
@@ -1515,15 +1569,22 @@ paths:
               schema:
                 $ref: '#/components/schemas/OlderErrorResponse'
         '413':
-          description: The file is larger than the chosen network accepts.
+          description: The file is larger than the chosen network accepts (a LinkedIn document's PDF, more than 50 MB, as on /api/v2/posts).
           x-error-codes: [MEDIA_TOO_LARGE]
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OlderErrorResponse'
+        '415':
+          description: As on /api/v2/posts.
+          x-error-codes: [not_a_pdf, document_as_image]
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/OlderErrorResponse'
         '422':
           description: As on /api/v2/posts.
-          x-error-codes: [media_failed, idempotency_key_reused, photo_format_not_supported, photo_too_large_to_convert, photo_too_large_to_resize, photo_conversion_failed, pinterest_rejected, x_rejected]
+          x-error-codes: [media_failed, idempotency_key_reused, photo_format_not_supported, photo_too_large_to_convert, photo_too_large_to_resize, photo_conversion_failed, pinterest_rejected, x_rejected, document_processing_failed]
           content:
             application/json:
               schema:
@@ -2742,14 +2803,25 @@ components:
         text:
           type: string
           description: Overrides content.text for LinkedIn.
+        title:
+          type: string
+          description: >-
+            The title of a LinkedIn document post, where LinkedIn documents are switched on for your
+            account: one PDF from your media library (its file id in content.mediaID) as the post's only
+            file, which LinkedIn shows page by page, the swipeable post people call a carousel. Required
+            for a document post (400 document_title_required without it). A title over 400 characters is
+            cut to its first 400, and a title_shortened warning says so. On any other LinkedIn post it is
+            not used, and a field_not_used warning says so.
         carousel:
           type: boolean
           x-status200-not-used: true
-          description: Not supported; not used, and named in warnings.
+          description: >-
+            Not used, and named in warnings. A swipeable LinkedIn post is a document post: one PDF with
+            post.linkedin.title, where LinkedIn documents are switched on for your account.
         carouselName:
           type: string
           x-status200-not-used: true
-          description: Not supported; not used, and named in warnings.
+          description: Not used, and named in warnings (see carousel).
 
     PinterestOptions:
       type: object
@@ -2969,6 +3041,9 @@ components:
               type: integer
             type:
               type: [string, 'null']
+              description: >-
+                text, image or video; document for a LinkedIn document post (one PDF as the post's only
+                file: a check named document says whether it would go out).
             from:
               type: string
               x-known-values: [ids, urls, none]
@@ -3147,6 +3222,11 @@ components:
         max_image_bytes:
           type: [integer, 'null']
           description: MEDIA_TOO_LARGE - the network's image limit; null when the network takes no image (YouTube).
+        max_document_bytes:
+          type: integer
+          description: >-
+            MEDIA_TOO_LARGE of a LinkedIn document post's PDF - the largest PDF taken here, 52,428,800
+            bytes (50 MB); LinkedIn itself takes documents up to 100 MB and 300 pages.
         parameter:
           type: string
           description: The reads' 400 - which parameter.
@@ -3550,6 +3630,7 @@ components:
           description: True once it will not change by itself.
         media_type:
           type: [string, 'null']
+          description: image, video or text; document for a LinkedIn document post (one PDF, which LinkedIn shows page by page).
         publish_id:
           type: [string, 'null']
           description: The network's own id.
@@ -3618,6 +3699,7 @@ components:
           type: boolean
         media_type:
           type: [string, 'null']
+          description: As on a post; document for a LinkedIn document post.
         at:
           type: [string, 'null']
           format: date-time
@@ -3948,8 +4030,12 @@ components:
           description: Its type, such as video/mp4.
         kind:
           type: string
-          x-known-values: [image, video, other]
-          description: other is a type outside the six the library takes, kept for a waiting scheduled post.
+          x-known-values: [image, video, document, other]
+          description: >-
+            document is a PDF (application/pdf), which comes in through an upload link where LinkedIn
+            documents are switched on for your account and posts only to LinkedIn, as a document post with
+            post.linkedin.title. other is any other type, outside the six the library takes and PDF, kept
+            for a waiting scheduled post.
         size:
           type: [integer, 'null']
           description: Bytes.
@@ -3961,7 +4047,7 @@ components:
             failed: it cannot be posted, and error says why.
         usable:
           type: boolean
-          description: true when it can be posted now (ready, stored, and one of the six types).
+          description: true when it can be posted now (ready, stored, and one of the six types or a PDF; a PDF to LinkedIn only).
         source:
           type: string
           x-known-values: [dashboard, url_import, upload_link]
@@ -4005,14 +4091,16 @@ components:
           description: >-
             The file's name, for example EP01.mp4 (a path works: folders are cut off and never
             stored). Its extension decides the type: .mp4 and .m4v (stored as MP4), .mov, .webm,
-            .jpg and .jpeg, .png, .webp; anything else is 415. Control and format characters are
+            .jpg and .jpeg, .png, .webp, and .pdf where LinkedIn documents are switched on for your
+            account (a LinkedIn document post); anything else is 415. Control and format characters are
             removed, and a name over 120 characters is shortened with its extension kept.
         size_bytes:
           type: integer
           minimum: 1
           description: >-
             The file's exact size in bytes: videos up to 5 GB (5,368,709,120 bytes), images up to 20
-            MB (20,971,520 bytes); larger is 413. The file that arrives must be exactly this size.
+            MB (20,971,520 bytes), PDFs up to 50 MB (52,428,800 bytes); larger is 413. The file that
+            arrives must be exactly this size.
         sha256:
           type: string
           pattern: '^[0-9a-fA-F]{64}$'
@@ -4082,8 +4170,8 @@ components:
           type: integer
         type:
           type: string
-          x-known-values: [image/jpeg, image/png, image/webp, video/mp4, video/quicktime, video/webm]
-          description: Decided by the extension (an .m4v file is video/mp4).
+          x-known-values: [image/jpeg, image/png, image/webp, video/mp4, video/quicktime, video/webm, application/pdf]
+          description: Decided by the extension (an .m4v file is video/mp4; a .pdf, where LinkedIn documents are switched on for your account, application/pdf).
         sha256:
           type: string
           description: Lower case.
@@ -4400,6 +4488,14 @@ components:
       upload_rejected: never
       upload_failed: never
       upload_expired: never
+      documents_not_enabled: never
+      document_linkedin_only: never
+      document_alone: never
+      document_title_required: never
+      document_upload_first: never
+      document_processing_failed: never
+      not_a_pdf: never
+      document_as_image: never
     by_status:
       2xx: not_a_failure
       4xx: never
@@ -4432,6 +4528,7 @@ components:
     media_kept_days: 7
     upload_link_max_bytes: 5368709120
     upload_link_image_max_bytes: 20971520
+    upload_link_document_max_bytes: 52428800
     upload_chunk_bytes: 6291456
     upload_open_per_account: 10
     upload_links_per_10_minutes: 20
