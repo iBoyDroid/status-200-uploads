@@ -18,11 +18,14 @@ class PinterestOptions:
         board_id (str | Unset): Required for a pin: Pinterest's id of the board (GET /accounts/{profile_id}/options
             lists the boards). Also read as board_id. Without it the post is 400 pinterest_board_required before Pinterest
             is called.
-        title (str | Unset): Cut to 100 characters; content.text when omitted.
+        title (str | Unset): Cut to 100 characters; content.text when omitted. When sent, content.text is not used, not
+            as the description either, and warnings says so (field_not_used).
         description (str | Unset): Cut to 800 characters. Without it the pin has no description.
         link (str | Unset):
         alt_text (str | Unset):
-        dominant_color (str | Unset): A hex colour such as '#FF5733'.
+        dominant_color (str | Unset): A hex colour such as '#FF5733'. A pin sent later (scheduled, or queued for the
+            next day) takes it only as # and six hex digits: another value is not used, and warnings says so
+            (field_not_used).
     """
 
     board_id: str | Unset = UNSET

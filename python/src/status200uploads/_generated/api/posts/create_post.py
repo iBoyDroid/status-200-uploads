@@ -160,8 +160,8 @@ def sync_detailed(
 
     Media is required except for text posts on X, LinkedIn, Threads, Skool and Facebook. Every answer
     arrives within about 25 seconds; a network slower than that is answered 202 still_publishing. Every
-    2xx may carry warnings (fields that were not used) and, when a post or a scheduled post was
-    recorded, status200.
+    2xx may carry warnings (fields that were not used, and files after the first that a network does not
+    post) and, when a post or a scheduled post was recorded, status200.
 
     A network's own refusal keeps the network's own 4xx status: pinterest_rejected (Pinterest) and
     x_rejected (X) are listed under every status those networks answer with.
@@ -212,8 +212,8 @@ def sync(
 
     Media is required except for text posts on X, LinkedIn, Threads, Skool and Facebook. Every answer
     arrives within about 25 seconds; a network slower than that is answered 202 still_publishing. Every
-    2xx may carry warnings (fields that were not used) and, when a post or a scheduled post was
-    recorded, status200.
+    2xx may carry warnings (fields that were not used, and files after the first that a network does not
+    post) and, when a post or a scheduled post was recorded, status200.
 
     A network's own refusal keeps the network's own 4xx status: pinterest_rejected (Pinterest) and
     x_rejected (X) are listed under every status those networks answer with.
@@ -259,8 +259,8 @@ async def asyncio_detailed(
 
     Media is required except for text posts on X, LinkedIn, Threads, Skool and Facebook. Every answer
     arrives within about 25 seconds; a network slower than that is answered 202 still_publishing. Every
-    2xx may carry warnings (fields that were not used) and, when a post or a scheduled post was
-    recorded, status200.
+    2xx may carry warnings (fields that were not used, and files after the first that a network does not
+    post) and, when a post or a scheduled post was recorded, status200.
 
     A network's own refusal keeps the network's own 4xx status: pinterest_rejected (Pinterest) and
     x_rejected (X) are listed under every status those networks answer with.
@@ -309,8 +309,8 @@ async def asyncio(
 
     Media is required except for text posts on X, LinkedIn, Threads, Skool and Facebook. Every answer
     arrives within about 25 seconds; a network slower than that is answered 202 still_publishing. Every
-    2xx may carry warnings (fields that were not used) and, when a post or a scheduled post was
-    recorded, status200.
+    2xx may carry warnings (fields that were not used, and files after the first that a network does not
+    post) and, when a post or a scheduled post was recorded, status200.
 
     A network's own refusal keeps the network's own 4xx status: pinterest_rejected (Pinterest) and
     x_rejected (X) are listed under every status those networks answer with.

@@ -27,12 +27,16 @@ class TikTokOptions:
                 the account are accepted by TikTok. privacyStatus (YouTube's name) is not read here: the post goes out as
                 SELF_ONLY and warnings says so. Default: 'SELF_ONLY'.
             disabled_comments (bool | Unset):  Default: False.
-            disabled_duet (bool | Unset): Videos only. Default: False.
-            disabled_stitch (bool | Unset): Videos only. Default: False.
+            disabled_duet (bool | Unset): Videos only: true on a photo post is not used, and warnings says so. Default:
+                False.
+            disabled_stitch (bool | Unset): Videos only: true on a photo post is not used, and warnings says so. Default:
+                False.
             is_branded_content (bool | Unset):  Default: False.
             is_your_brand (bool | Unset):  Default: False.
-            is_ai_generated (bool | Unset): Videos only. Default: False.
-            auto_add_music (bool | Unset): Photo posts only. Default: False.
+            is_ai_generated (bool | Unset): Videos only: true on a photo post is not used, and warnings says so. Default:
+                False.
+            auto_add_music (bool | Unset): Photo posts only: true on a video is not used, and warnings says so. Default:
+                False.
             title (str | Unset): A photo post's title (up to 90 characters; longer is shortened at the end of a word). On a
                 video it is the caption (up to 2,200 characters) instead of content.text.
             description (str | Unset): A photo post's description (up to 4,000 characters). Not used on a video.

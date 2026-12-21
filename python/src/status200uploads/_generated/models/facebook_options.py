@@ -22,8 +22,10 @@ class FacebookOptions:
         post_type (FacebookOptionsPostType | Unset): Omitted, text when the post has no media field at all, video for
             one video file, otherwise photo (several images make one multi-photo post). Without a postType, a media field
             sent empty ([] or null) is 400.
-        video_title (str | Unset): The title of a video post (defaults to the caption).
-        url (str | Unset): A link for a text post (Facebook makes a link preview).
+        video_title (str | Unset): The title of a video post (defaults to the caption). Video posts only: on a photo
+            post, a Reel or a text post it is not used, and warnings says so.
+        url (str | Unset): A link for a text post (Facebook makes a link preview). Text posts only: on another post type
+            it is not used, and warnings says so.
     """
 
     post_type: FacebookOptionsPostType | Unset = UNSET
