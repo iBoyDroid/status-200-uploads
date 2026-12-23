@@ -125,11 +125,14 @@ paths:
                       shareToFeed: true
               scheduledTikTok:
                 summary: A TikTok video scheduled for later
+                description: >-
+                  Put a time more than a minute ahead in scheduledFor, with its zone. A time that has
+                  passed is published at once; the placeholder is refused as it is.
                 value:
                   post:
                     accountId: '@myprofile'
                     platform: tiktok
-                    scheduledFor: '2026-10-01T09:00:00Z'
+                    scheduledFor: 'YYYY-MM-DDTHH:MM:SSZ'
                     content:
                       text: Coming Thursday
                       mediaID: [a1b2c3d4-e5f6-7890-abcd-ef1234567890]
@@ -2571,7 +2574,7 @@ components:
             most 500 posts waiting per account). Otherwise 400 scheduled_for_invalid with error.reason
             no_time_zone (even a past time without a zone), unreadable (not a date and time, a date
             written with numbers only such as 01/10/2026 included) or too_far_ahead.
-          examples: ['2026-10-01T09:00:00Z', 1790000000]
+          examples: ['YYYY-MM-DDTHH:MM:SSZ']
         content:
           $ref: '#/components/schemas/PostContent'
         tiktok:
