@@ -23,7 +23,11 @@ class FacebookOptions:
             one video file, otherwise photo (several images make one multi-photo post). Without a postType, a media field
             sent empty ([] or null) is 400.
         video_title (str | Unset): The title of a video post (defaults to the caption). Video posts only: on a photo
-            post, a Reel or a text post it is not used, and warnings says so.
+            post, a Reel or a text post it is not used, and warnings says so. Up to 255 bytes (a letter with an accent takes
+            2, an emoji 4), because Facebook refuses a video whose title is over 255: of a longer one, the first line is
+            sent when it fits, else the title shortened at the end of a word (a text with no space near the limit is cut
+            where it fits), and warnings says so (title_shortened). The same is done when the title is the caption; the
+            caption itself goes out whole.
         url (str | Unset): A link for a text post (Facebook makes a link preview). Text posts only: on another post type
             it is not used, and warnings says so.
     """
