@@ -597,7 +597,8 @@ paths:
         such as application/octet-stream (or when the HEAD fails), 8 seconds each, so up to about 16
         seconds. A file without a usable type is judged by those first bytes. The request
         waits up to about 22 seconds for the import: 200 ready, otherwise 202 processing (at once
-        when the declared size cannot finish in time). One import every 20 seconds per account.
+        when the declared size cannot finish in time). An account can start 10 imports at once, then
+        one more every 20 seconds.
         Files are kept for 7 days, and until a scheduled post that uses them goes out. A file on a
         computer, not at a URL: POST /media/uploads.
 
@@ -613,7 +614,7 @@ paths:
         plan_limit_reached); a link that already downloads the file (a drive.usercontent.google.com
         link, a Google Drive uc link with export=download, a OneDrive or SharePoint
         download.aspx?share= link) is imported on every plan, with a Free key exactly as before. A
-        refusal decided from the link or the plan does not start the 20-second wait.
+        refusal decided from the link or the plan uses up none of those imports.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -667,8 +668,8 @@ paths:
           description: >-
             plan_limit_reached: a share link that needs converting, sent with
             the key of a Free account (share links are included in the paid plans, from Beginner), with
-            upgrade_url, next_step and provider. Nothing was imported, and the 20-second wait did not
-            start.
+            upgrade_url, next_step and provider. Nothing was imported, and none of the imports the
+            account can start at once is used up.
           x-error-codes: [plan_limit_reached]
           content:
             application/json:
@@ -718,8 +719,9 @@ paths:
                 $ref: '#/components/schemas/MediaError'
         '429':
           description: >-
-            rate_limited: less than 20 seconds since your previous import (Retry-After and
-            retry_after_seconds). import_budget_exhausted (AI connector keys only): error is an object.
+            rate_limited: the account started 10 imports close together; after those it can start one
+            more every 20 seconds (Retry-After and retry_after_seconds say how long to wait).
+            import_budget_exhausted (AI connector keys only): error is an object.
             That daily budget is shared with every upload link of the account (POST /media/uploads).
           x-error-codes: [rate_limited, import_budget_exhausted]
           headers:
@@ -4548,6 +4550,7 @@ components:
     schedule_now_within_seconds: 60
     max_waiting_scheduled: 500
     post_throttle_seconds: 20
+    media_imports_at_once: 10
     media_throttle_seconds: 20
     retry_after_header_max_seconds: 3600
     media_processing_retry_after_seconds: 30

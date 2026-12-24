@@ -126,8 +126,9 @@ def sync_detailed(
     application/octet-stream (or when the HEAD fails), 8 seconds each, so up to about 16 seconds. A file
     without a usable type is judged by those first bytes. The request waits up to about 22 seconds for
     the import: 200 ready, otherwise 202 processing (at once when the declared size cannot finish in
-    time). One import every 20 seconds per account. Files are kept for 7 days, and until a scheduled
-    post that uses them goes out. A file on a computer, not at a URL: POST /media/uploads.
+    time). An account can start 10 imports at once, then one more every 20 seconds. Files are kept for 7
+    days, and until a scheduled post that uses them goes out. A file on a computer, not at a URL: POST
+    /media/uploads.
 
     Share links (on for every account since 9 October 2026): a Google Drive, Dropbox, OneDrive or
     SharePoint link of a file shared with "Anyone with the link" is turned into the address of the file
@@ -138,7 +139,7 @@ def sync_detailed(
     converting sent with a Free key (403 plan_limit_reached); a link that already downloads the file (a
     drive.usercontent.google.com link, a Google Drive uc link with export=download, a OneDrive or
     SharePoint download.aspx?share= link) is imported on every plan, with a Free key exactly as before.
-    A refusal decided from the link or the plan does not start the 20-second wait.
+    A refusal decided from the link or the plan uses up none of those imports.
 
     Args:
         idempotency_key (str | Unset):
@@ -178,8 +179,9 @@ def sync(
     application/octet-stream (or when the HEAD fails), 8 seconds each, so up to about 16 seconds. A file
     without a usable type is judged by those first bytes. The request waits up to about 22 seconds for
     the import: 200 ready, otherwise 202 processing (at once when the declared size cannot finish in
-    time). One import every 20 seconds per account. Files are kept for 7 days, and until a scheduled
-    post that uses them goes out. A file on a computer, not at a URL: POST /media/uploads.
+    time). An account can start 10 imports at once, then one more every 20 seconds. Files are kept for 7
+    days, and until a scheduled post that uses them goes out. A file on a computer, not at a URL: POST
+    /media/uploads.
 
     Share links (on for every account since 9 October 2026): a Google Drive, Dropbox, OneDrive or
     SharePoint link of a file shared with "Anyone with the link" is turned into the address of the file
@@ -190,7 +192,7 @@ def sync(
     converting sent with a Free key (403 plan_limit_reached); a link that already downloads the file (a
     drive.usercontent.google.com link, a Google Drive uc link with export=download, a OneDrive or
     SharePoint download.aspx?share= link) is imported on every plan, with a Free key exactly as before.
-    A refusal decided from the link or the plan does not start the 20-second wait.
+    A refusal decided from the link or the plan uses up none of those imports.
 
     Args:
         idempotency_key (str | Unset):
@@ -225,8 +227,9 @@ async def asyncio_detailed(
     application/octet-stream (or when the HEAD fails), 8 seconds each, so up to about 16 seconds. A file
     without a usable type is judged by those first bytes. The request waits up to about 22 seconds for
     the import: 200 ready, otherwise 202 processing (at once when the declared size cannot finish in
-    time). One import every 20 seconds per account. Files are kept for 7 days, and until a scheduled
-    post that uses them goes out. A file on a computer, not at a URL: POST /media/uploads.
+    time). An account can start 10 imports at once, then one more every 20 seconds. Files are kept for 7
+    days, and until a scheduled post that uses them goes out. A file on a computer, not at a URL: POST
+    /media/uploads.
 
     Share links (on for every account since 9 October 2026): a Google Drive, Dropbox, OneDrive or
     SharePoint link of a file shared with "Anyone with the link" is turned into the address of the file
@@ -237,7 +240,7 @@ async def asyncio_detailed(
     converting sent with a Free key (403 plan_limit_reached); a link that already downloads the file (a
     drive.usercontent.google.com link, a Google Drive uc link with export=download, a OneDrive or
     SharePoint download.aspx?share= link) is imported on every plan, with a Free key exactly as before.
-    A refusal decided from the link or the plan does not start the 20-second wait.
+    A refusal decided from the link or the plan uses up none of those imports.
 
     Args:
         idempotency_key (str | Unset):
@@ -275,8 +278,9 @@ async def asyncio(
     application/octet-stream (or when the HEAD fails), 8 seconds each, so up to about 16 seconds. A file
     without a usable type is judged by those first bytes. The request waits up to about 22 seconds for
     the import: 200 ready, otherwise 202 processing (at once when the declared size cannot finish in
-    time). One import every 20 seconds per account. Files are kept for 7 days, and until a scheduled
-    post that uses them goes out. A file on a computer, not at a URL: POST /media/uploads.
+    time). An account can start 10 imports at once, then one more every 20 seconds. Files are kept for 7
+    days, and until a scheduled post that uses them goes out. A file on a computer, not at a URL: POST
+    /media/uploads.
 
     Share links (on for every account since 9 October 2026): a Google Drive, Dropbox, OneDrive or
     SharePoint link of a file shared with "Anyone with the link" is turned into the address of the file
@@ -287,7 +291,7 @@ async def asyncio(
     converting sent with a Free key (403 plan_limit_reached); a link that already downloads the file (a
     drive.usercontent.google.com link, a Google Drive uc link with export=download, a OneDrive or
     SharePoint download.aspx?share= link) is imported on every plan, with a Free key exactly as before.
-    A refusal decided from the link or the plan does not start the 20-second wait.
+    A refusal decided from the link or the plan uses up none of those imports.
 
     Args:
         idempotency_key (str | Unset):
