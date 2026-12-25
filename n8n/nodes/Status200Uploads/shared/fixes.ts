@@ -109,6 +109,7 @@ export const FIX_TEXT: Record<string, string> = {
 	// 413
 	MEDIA_TOO_LARGE:
 		'The file is larger than this network accepts. Send a smaller file (the limits are at the address below).',
+	request_too_large: 'Nothing was posted, for the reason in the message.',
 	// 415
 	not_a_pdf: 'Nothing was posted, for the reason in the message.',
 	document_as_image: 'Nothing was posted, for the reason in the message.',

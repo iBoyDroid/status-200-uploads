@@ -251,7 +251,11 @@ paths:
             The file is larger than the chosen network accepts. Nothing was sent to it. The PDF of a
             LinkedIn document post is taken up to 50 MB (52,428,800 bytes) here; a larger one carries
             error.max_document_bytes.
-          x-error-codes: [MEDIA_TOO_LARGE]
+            request_too_large: the post carries more data than our check for PDF files reads (more than
+            200,000 in all, counting the characters of each text value, at least 1, and 1 for each other
+            value; the post's text, title, description, tags and links are not counted), so nothing was
+            sent; send a smaller request.
+          x-error-codes: [MEDIA_TOO_LARGE, request_too_large]
           content:
             application/json:
               schema:
@@ -1574,8 +1578,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/OlderErrorResponse'
         '413':
-          description: The file is larger than the chosen network accepts (a LinkedIn document's PDF, more than 50 MB, as on /api/v2/posts).
-          x-error-codes: [MEDIA_TOO_LARGE]
+          description: >-
+            The file is larger than the chosen network accepts (a LinkedIn document's PDF, more than 50 MB, as
+            on /api/v2/posts), or request_too_large as on /api/v2/posts: the post carries more data than our
+            check for PDF files reads, so nothing was sent.
+          x-error-codes: [MEDIA_TOO_LARGE, request_too_large]
           content:
             application/json:
               schema:
