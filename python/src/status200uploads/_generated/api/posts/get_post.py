@@ -85,10 +85,13 @@ def sync_detailed(
     status200.status_url is this address), or an id from GET /posts. To wait for a post, read it every
     30 seconds until done is true, for up to 10 minutes. Another account's id is answered exactly like
     an id that does not exist. A post, and each network's result of a scheduled post, carries notices:
-    what we changed to get a TikTok photo post out (for example resized_for_tiktok, a photo sent as a
-    smaller copy), kept when TikTok took the post, so a post sent by a schedule says it too; on the
-    other networks only moved_to_next_day (another network of the same scheduled post moved to the next
-    day as a scheduled post of its own, which its scheduled_post_id names).
+    what we changed on the way to the network, as it was said when the post was sent (for example
+    resized_for_tiktok, a TikTok photo sent as a smaller copy; title_shortened, a YouTube title
+    shortened; caption_truncated, a pin's title cut; cover_left_out, a scheduled or queued Reel sent
+    without its cover), kept when the post went out through the API, a schedule or Retry, and for a
+    TikTok photo post also from the dashboard, so a post sent by a schedule says it too; and, on any
+    network, moved_to_next_day (another network of the same scheduled post moved to the next day as a
+    scheduled post of its own, which its scheduled_post_id names).
 
     Args:
         id (UUID):
@@ -123,10 +126,13 @@ def sync(
     status200.status_url is this address), or an id from GET /posts. To wait for a post, read it every
     30 seconds until done is true, for up to 10 minutes. Another account's id is answered exactly like
     an id that does not exist. A post, and each network's result of a scheduled post, carries notices:
-    what we changed to get a TikTok photo post out (for example resized_for_tiktok, a photo sent as a
-    smaller copy), kept when TikTok took the post, so a post sent by a schedule says it too; on the
-    other networks only moved_to_next_day (another network of the same scheduled post moved to the next
-    day as a scheduled post of its own, which its scheduled_post_id names).
+    what we changed on the way to the network, as it was said when the post was sent (for example
+    resized_for_tiktok, a TikTok photo sent as a smaller copy; title_shortened, a YouTube title
+    shortened; caption_truncated, a pin's title cut; cover_left_out, a scheduled or queued Reel sent
+    without its cover), kept when the post went out through the API, a schedule or Retry, and for a
+    TikTok photo post also from the dashboard, so a post sent by a schedule says it too; and, on any
+    network, moved_to_next_day (another network of the same scheduled post moved to the next day as a
+    scheduled post of its own, which its scheduled_post_id names).
 
     Args:
         id (UUID):
@@ -156,10 +162,13 @@ async def asyncio_detailed(
     status200.status_url is this address), or an id from GET /posts. To wait for a post, read it every
     30 seconds until done is true, for up to 10 minutes. Another account's id is answered exactly like
     an id that does not exist. A post, and each network's result of a scheduled post, carries notices:
-    what we changed to get a TikTok photo post out (for example resized_for_tiktok, a photo sent as a
-    smaller copy), kept when TikTok took the post, so a post sent by a schedule says it too; on the
-    other networks only moved_to_next_day (another network of the same scheduled post moved to the next
-    day as a scheduled post of its own, which its scheduled_post_id names).
+    what we changed on the way to the network, as it was said when the post was sent (for example
+    resized_for_tiktok, a TikTok photo sent as a smaller copy; title_shortened, a YouTube title
+    shortened; caption_truncated, a pin's title cut; cover_left_out, a scheduled or queued Reel sent
+    without its cover), kept when the post went out through the API, a schedule or Retry, and for a
+    TikTok photo post also from the dashboard, so a post sent by a schedule says it too; and, on any
+    network, moved_to_next_day (another network of the same scheduled post moved to the next day as a
+    scheduled post of its own, which its scheduled_post_id names).
 
     Args:
         id (UUID):
@@ -192,10 +201,13 @@ async def asyncio(
     status200.status_url is this address), or an id from GET /posts. To wait for a post, read it every
     30 seconds until done is true, for up to 10 minutes. Another account's id is answered exactly like
     an id that does not exist. A post, and each network's result of a scheduled post, carries notices:
-    what we changed to get a TikTok photo post out (for example resized_for_tiktok, a photo sent as a
-    smaller copy), kept when TikTok took the post, so a post sent by a schedule says it too; on the
-    other networks only moved_to_next_day (another network of the same scheduled post moved to the next
-    day as a scheduled post of its own, which its scheduled_post_id names).
+    what we changed on the way to the network, as it was said when the post was sent (for example
+    resized_for_tiktok, a TikTok photo sent as a smaller copy; title_shortened, a YouTube title
+    shortened; caption_truncated, a pin's title cut; cover_left_out, a scheduled or queued Reel sent
+    without its cover), kept when the post went out through the API, a schedule or Retry, and for a
+    TikTok photo post also from the dashboard, so a post sent by a schedule says it too; and, on any
+    network, moved_to_next_day (another network of the same scheduled post moved to the next day as a
+    scheduled post of its own, which its scheduled_post_id names).
 
     Args:
         id (UUID):

@@ -27,7 +27,9 @@ class InstagramOptions:
         cover_url (str | Unset): A Reel's cover image URL (fetched by Instagram when the Reel goes out). Reels only: not
             sent for other post types, and warnings says so. On a Reel it must be a full web address starting with https://
             or http://, or 400 bad_request with error.field post.instagram.coverUrl. The spaces around it are removed before
-            it is checked and sent, as for a scheduled Reel, and a blank coverUrl means no cover.
+            it is checked and sent, as for a scheduled Reel, and a blank coverUrl means no cover. A scheduled or queued Reel
+            whose cover address answers "not found" when it is due is sent without its cover: the answer reminds you in
+            advance (media_url_not_kept), and the post's notices say so when it happens (cover_left_out).
         thumb_offset (float | Unset): A Reel's thumbnail offset in milliseconds. Reels only: on another post type it is
             not used, and warnings says so.
         collaborators (list[str] | Unset): Usernames to invite as collaborators. Reels only: on another post type it is

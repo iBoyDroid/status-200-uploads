@@ -38,16 +38,19 @@ class PostReadDataType0:
         at (datetime.datetime | None):
         updated_at (datetime.datetime | None):
         scheduled_post_id (None | str):
-        notices (list[Warning_]): What we changed to get a TikTok photo post out, as it was said when TikTok took the
-            post: a photo sent as a smaller copy (resized_for_tiktok, for a photo larger than 1080 x 1920) or as a JPEG copy
-            (converted_to_jpeg), a title or description shortened or made from part of the text (title_shortened,
-            description_shortened, text_partly_used). Each entry has code and message and, for a photo, photo (for a smaller
-            copy also photos, size and copy_size); the answer's from and field are not kept. Kept also when the post went
-            out through a schedule. On any network, moved_to_next_day: another network of the same scheduled post did not
-            fit the day's allowance (the day filled up while the post was going out) and moved to the same time on the next
-            day as a scheduled post of its own, which scheduled_post_id names, with the networks in platforms; do not send
-            them again. Empty when there is none; on every other network nothing else: there, what we changed (a YouTube
-            title or description we shortened, for example) is said only in the warnings of the answer that sent or
+        notices (list[Warning_]): What we changed on the way to the network, as it was said when the post was sent: a
+            TikTok photo sent as a smaller copy (resized_for_tiktok, for a photo larger than 1080 x 1920) or as a JPEG copy
+            (converted_to_jpeg); a TikTok photo post's or a YouTube video's title or description shortened or made from part
+            of the text (title_shortened, description_shortened, text_partly_used); < and > removed from a YouTube title or
+            description (characters_removed); a YouTube video with no text and no title, uploaded as "Untitled"
+            (title_missing); a pin's title, description or alt text cut (caption_truncated); a scheduled or queued Reel sent
+            without its cover (cover_left_out). Each entry has code and message and, for a photo, photo (for a smaller copy
+            also photos, size and copy_size); the answer's from and field are not kept. Kept when the post went out through
+            the API, a schedule or Retry, and for a TikTok photo post also from the dashboard. On any network,
+            moved_to_next_day: another network of the same scheduled post did not fit the day's allowance (the day filled up
+            while the post was going out) and moved to the same time on the next day as a scheduled post of its own, which
+            scheduled_post_id names, with the networks in platforms; do not send them again. Empty when there is none. Any
+            other change, such as a field that was not used, is said only in the warnings of the answer that sent or
             scheduled the post. See https://status200uploads.com/docs/api#tiktok-photos.
         figures (Figures | None): null unless the post succeeded.
     """

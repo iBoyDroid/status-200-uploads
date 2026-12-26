@@ -23,7 +23,10 @@ class Warning_:
     copy_size (what TikTok got); see https://status200uploads.com/docs/api#tiktok-photos. moved_to_next_day is a notice
     only (a post read back, never a publish answer): another network of the same scheduled post did not fit the day's
     allowance while the post was going out and moved to the next day as a scheduled post of its own (scheduled_post_id,
-    platforms). Do not send those networks again: that post sends them.
+    platforms). Do not send those networks again: that post sends them. caption_truncated (Pinterest): a pin's title,
+    description or alt text cut to 100, 800 or 500 characters; field names the field the text came from. cover_left_out
+    (a notice): a scheduled or queued Reel sent without its cover, because the cover's address answered "not found" when
+    it was due.
 
         Attributes:
             code (str):
