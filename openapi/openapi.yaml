@@ -3870,7 +3870,11 @@ components:
                       oneOf:
                         - type: 'null'
                         - $ref: '#/components/schemas/Figures'
-                      description: null unless the post succeeded.
+                      description: >-
+                        null unless the post succeeded. Figures of a YouTube post are deleted within 7
+                        days after its channel is disconnected, or when the channel's sign-in has not
+                        been renewed for 25 days, unless another of your profiles still has the
+                        channel.
             - allOf:
                 - $ref: '#/components/schemas/ScheduledPostItem'
                 - type: object

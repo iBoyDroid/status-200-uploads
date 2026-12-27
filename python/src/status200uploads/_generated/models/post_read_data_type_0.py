@@ -52,7 +52,9 @@ class PostReadDataType0:
             scheduled_post_id names, with the networks in platforms; do not send them again. Empty when there is none. Any
             other change, such as a field that was not used, is said only in the warnings of the answer that sent or
             scheduled the post. See https://status200uploads.com/docs/api#tiktok-photos.
-        figures (Figures | None): null unless the post succeeded.
+        figures (Figures | None): null unless the post succeeded. Figures of a YouTube post are deleted within 7 days
+            after its channel is disconnected, or when the channel's sign-in has not been renewed for 25 days, unless
+            another of your profiles still has the channel.
     """
 
     id: UUID
