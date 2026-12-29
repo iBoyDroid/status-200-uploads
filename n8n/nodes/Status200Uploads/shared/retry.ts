@@ -32,6 +32,7 @@ export const RETRY_TABLE: {
 		cancel_unconfirmed: 'wait_and_resend',
 		skool_unavailable: 'wait_and_resend',
 		x_unavailable: 'wait_and_resend',
+		temporarily_unavailable: 'wait_and_resend',
 		platform_error: 'resend_once_with_key',
 		server_error: 'resend_once_with_key',
 		upload_worker_failed: 'resend_once_with_key',
@@ -111,6 +112,7 @@ export const UNAVAILABLE_CODES = new Set([
 	'cancel_unconfirmed',
 	'skool_unavailable',
 	'x_unavailable',
+	'temporarily_unavailable',
 ]);
 export const UNAVAILABLE_RESENDS = 2;
 

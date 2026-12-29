@@ -40,6 +40,7 @@ RETRY_TABLE: Final[dict] = {
         "cancel_unconfirmed": "wait_and_resend",
         "skool_unavailable": "wait_and_resend",
         "x_unavailable": "wait_and_resend",
+        "temporarily_unavailable": "wait_and_resend",
         "platform_error": "resend_once_with_key",
         "server_error": "resend_once_with_key",
         "upload_worker_failed": "resend_once_with_key",
@@ -101,6 +102,7 @@ UNAVAILABLE_CODES: Final = frozenset(
         "cancel_unconfirmed",
         "skool_unavailable",
         "x_unavailable",
+        "temporarily_unavailable",
     }
 )
 UNAVAILABLE_RESENDS: Final = 2

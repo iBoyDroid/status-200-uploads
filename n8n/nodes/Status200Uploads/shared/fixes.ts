@@ -156,10 +156,12 @@ export const FIX_TEXT: Record<string, string> = {
 		'Nothing was sent: the Idempotency-Key could not be checked just now. Send it again in a few seconds.',
 	dry_run_unavailable: 'The check could not run just now. Send it again in a few seconds.',
 	uploads_busy:
-		'Nothing was imported: the plan behind this share link could not be read just now. Send it again in a minute (the node does, when Wait When Asked is on).',
+		'Nothing was imported: the plan behind this share link could not be read just now. Send it again in a minute.',
 	skool_unavailable:
 		'Skool is not taking posts from Status 200 Uploads right now. Try again later.',
 	x_unavailable: 'X is not taking posts from Status 200 Uploads right now. Try again later.',
+	temporarily_unavailable:
+		'Nothing was posted: a check could not run just now. Send it again in a minute.',
 	cancel_unconfirmed:
 		'The cancel did not answer in time. Send the same cancel again: cancelling twice is safe.',
 };

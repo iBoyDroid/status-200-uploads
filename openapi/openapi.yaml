@@ -34,8 +34,11 @@ info:
 
 
     Safe retries: a POST may carry an Idempotency-Key header; the same key with the same body within
-    24 hours gets the first answer again with Idempotent-Replayed: true, and nothing is posted twice.
-    Which answers a client may send again, and how, is the table components.x-status200-retry.
+    24 hours gets the first answer again with Idempotent-Replayed: true, when that answer accepted the
+    request or left open whether it went through, and nothing is posted twice
+    (except after TikTok's 502 upload_worker_failed or 400 no_publish_id, which are not remembered:
+    look at the TikTok account first). Which answers a client may send again, and how, is the table
+    components.x-status200-retry.
   contact:
     name: Status 200 Uploads
     email: info@status200uploads.com
@@ -82,8 +85,9 @@ paths:
       description: >-
         One post to one network. Without post.scheduledFor (or with a time within 60 seconds) it is
         published now; more than 60 seconds ahead (up to 365 days) it is scheduled and the answer is
-        202 with code "scheduled". With dryRun true every check a publish makes is run and nothing is
-        sent (a Skool post's files are read only when it is sent): the answer is 200 with dry_run true.
+        202 with code "scheduled". With dryRun true the post is checked and nothing is
+        sent, but not every check a publish makes is run (a Skool post's files are read only when it
+        is sent): the answer is 200 with dry_run true.
 
 
         Order of checks on this address: method, JSON, key, dryRun flag
@@ -165,7 +169,10 @@ paths:
           $ref: '#/components/responses/Accepted'
         '400':
           description: >-
-            The request cannot be sent as it is. Nothing was sent. A media address that is not a web
+            The request cannot be sent as it is, or the network refused it. Nothing was posted, except
+            perhaps with no_publish_id (TikTok): TikTok did not confirm the upload with its publish id,
+            so it may already have the post; look at the TikTok account before you send it again.
+            A media address that is not a web
             address (a value of post.content.mediaUrls, or a Reel's post.instagram.coverUrl, that a URL
             parser does not read as an http:// or https:// address) is bad_request with error.field
             naming it, and no post is recorded. Every item of content.mediaUrls is checked, even one the
@@ -291,8 +298,9 @@ paths:
           description: >-
             server_error: our side failed (read the message; with an Idempotency-Key an answer whose
             outcome is not known is replayed). platform_error: a network's 5xx that named no code; a
-            LinkedIn refusal (for example a duplicate post) arrives this way too, with LinkedIn's reason
-            in the message, and is kept under an Idempotency-Key. api_error: the post could not be
+            refusal by LinkedIn (for example a duplicate post) or by Threads, and a YouTube upload that
+            could not start, arrive this way too, with the reason in the message, and are kept under an
+            Idempotency-Key. api_error: the post could not be
             queued for the next day.
           x-error-codes: [server_error, platform_error, api_error]
           headers:
@@ -910,8 +918,8 @@ paths:
 
 
         Paid plans only: Free and an unknown plan are refused with 403 plan_limit_reached
-        before anything is reserved (upload the file in the dashboard, Media, which every plan can
-        use). One daily budget per account and UTC day counts every upload link (from any key or
+        before anything is reserved (upload an image or a video in the dashboard, Media, which every
+        plan can use). One daily budget per account and UTC day counts every upload link (from any key or
         app) and the URL imports of connected AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25
         GB, Expert and Agency 100 GB; uploading in the dashboard has no daily budget. A link holds its
         size until it closes, and bytes that arrived still count when the check refuses them or the
@@ -1138,11 +1146,11 @@ paths:
           $ref: '#/components/responses/UploadServerError'
         '503':
           description: >-
-            upload_links_paused: making links is paused for maintenance (upload the file and make
-            the post in the dashboard, Media, or ask again later; never put a file from a computer on
+            upload_links_paused: making links is paused for maintenance (upload an image or a video
+            and make the post in the dashboard, Media, or ask again later; never put a file from a computer on
             a public site to import it), or uploading from a computer is switched off for this one
             account (the message says "switched off for this account"; there is no Retry-After and
-            asking again does not help: upload the file in the dashboard, Media, or write to
+            asking again does not help: upload an image or a video in the dashboard, Media, or write to
             info@status200uploads.com). uploads_busy: the limiter could not answer
             (Retry-After 30), too many uploads are running (600), or the plan could not be read and
             either the account's own record shows no paid plan or the file does not fit the budget an
@@ -1258,7 +1266,7 @@ paths:
         '500':
           $ref: '#/components/responses/UploadServerError'
         '503':
-          description: upload_links_paused - making links and tokens is paused for maintenance, or uploading from a computer is switched off for this one account (the message says "switched off for this account"; asking again does not help, upload the file in the dashboard, Media, or write to info@status200uploads.com). uploads_busy - the limiter could not answer (Retry-After 30).
+          description: upload_links_paused - making links and tokens is paused for maintenance, or uploading from a computer is switched off for this one account (the message says "switched off for this account"; asking again does not help, upload an image or a video in the dashboard, Media, or write to info@status200uploads.com). uploads_busy - the limiter could not answer (Retry-After 30).
           x-error-codes: [upload_links_paused, uploads_busy]
           headers:
             Retry-After:
@@ -1524,7 +1532,10 @@ paths:
           $ref: '#/components/responses/Accepted'
         '400':
           description: >-
-            The request cannot be sent as it is. Nothing was sent. A media address that is not a web
+            The request cannot be sent as it is, or the network refused it. Nothing was posted, except
+            perhaps with no_publish_id (TikTok): TikTok did not confirm the upload with its publish id,
+            so it may already have the post; look at the TikTok account before you send it again.
+            A media address that is not a web
             address is bad_request with error.field here too, as on /api/v2/posts. api_error for a network that is
             not connected (an Instagram, Facebook or Threads connection with status expired is the 401 below).
             Skool: a file that cannot be used is bad_request (not in our file storage, not found at its
@@ -1610,7 +1621,7 @@ paths:
           description: >-
             server_error, or api_error (the post could not be queued for the next day; "Server
             configuration error"), or a network's own 500, passed on as it is (error.code can be missing;
-            a LinkedIn refusal, such as a duplicate post, is one of these).
+            a refusal by LinkedIn, such as a duplicate post, or by Threads is one of these).
           x-error-codes: [server_error, api_error]
           headers:
             Idempotent-Replayed:
@@ -1637,11 +1648,14 @@ paths:
                 $ref: '#/components/schemas/OlderErrorResponse'
         '503':
           description: >-
-            Nothing was posted; send it again after Retry-After when it is sent (5 seconds).
+            Nothing was posted; send it again after Retry-After when it is sent (5 seconds; 60 with
+            temporarily_unavailable).
             skool_unavailable also when Skool's security check stopped our request; nothing went out.
             TOKEN_REFRESH_FAILED (TikTok): the sign-in could not be renewed just now, as on /api/v2/posts;
             wait a few minutes, then send it again.
-          x-error-codes: [caller_check_unavailable, schedule_check_unavailable, idempotency_unavailable, skool_unavailable, x_unavailable, TOKEN_REFRESH_FAILED]
+            temporarily_unavailable (LinkedIn, a PDF): we could not finish one of our own checks just now,
+            as on /api/v2/posts.
+          x-error-codes: [caller_check_unavailable, schedule_check_unavailable, idempotency_unavailable, skool_unavailable, x_unavailable, TOKEN_REFRESH_FAILED, temporarily_unavailable]
           headers:
             Retry-After:
               $ref: '#/components/headers/RetryAfter'
@@ -1900,7 +1914,14 @@ components:
         Optional, POST only. 1 to 255 printable ASCII characters naming this one request (a UUID, for
         example); spaces around it and one pair of double quotes are removed, and an empty value is
         refused (400 idempotency_key_invalid). The same key with the same JSON body within 24 hours of
-        the first request gets the first answer again, byte for byte, with Idempotent-Replayed: true.
+        the first request gets the first answer again, byte for byte, with Idempotent-Replayed: true,
+        when that answer accepted the request or, on a post, left open whether it went through. A
+        network's 5xx without a code of its own (platform_error on /api/v2/posts) counts as open, even
+        when its message is a refusal by LinkedIn or Threads or says that a YouTube upload could not
+        start, and so does TikTok's 500 FUNCTION_ERROR: if the post is not on the network, send it with
+        a new key. After any other answer (a 4xx refusal, for example) the same key sends the request
+        afresh. It does so after TikTok's 502 upload_worker_failed and 400 no_publish_id too, although
+        TikTok may already have the post: look at the TikTok account first.
         A key belongs to the API key that sent it; posts and media are kept apart; the two posts
         addresses share keys, and so do the two media addresses. Dry runs ignore it.
       schema:
@@ -2022,7 +2043,9 @@ components:
     MediaTypeFilter:
       name: type
       in: query
-      description: image (JPEG, PNG, WebP) or video (MP4, MOV, WebM), in any capital letters.
+      description: >-
+        image (JPEG, PNG, WebP) or video (MP4, MOV, WebM), in any capital letters. A PDF is listed only
+        without this parameter, with kind document.
       schema:
         type: string
         enum: [image, video]
@@ -2053,7 +2076,8 @@ components:
       description: >-
         Seconds to wait before the same request can succeed. On a 429 it is sent only when the wait is
         3600 seconds or less (a longer one is only in error.retry_after_seconds); 409 media_processing 30,
-        409 idempotency_in_progress 5, the 503s that say nothing was sent 5, 504 cancel_unconfirmed 5.
+        409 idempotency_in_progress 5, the 503s that say nothing was sent 5 (503
+        temporarily_unavailable of a LinkedIn PDF 60), 504 cancel_unconfirmed 5.
         The upload links: 202 verifying 15 (longer when a check was delayed), 409 upload_being_checked
         60, 429 too_many_open_uploads 60, 503 uploads_busy 30, 60 or 600, and the 503 of a paused
         check 600.
@@ -2333,8 +2357,8 @@ components:
     PostsTooManyRequests:
       description: >-
         Every 429 carries error.retry_after_seconds. rate_limited: less than 20 seconds since your
-        previous post to the same network, or Skool's own limit (Retry-After). monthly_limit_reached
-        (Free), daily_limit_reached, x_limit_reached, x_link_limit_reached: not before resets_at (a
+        previous post to the same network, or our Skool limit, one post per hour and 10 per day.
+        monthly_limit_reached (Free), daily_limit_reached, x_limit_reached, x_link_limit_reached: not before resets_at (a
         longer wait than an hour has no Retry-After header). daily_attempts_exceeded: after 00:00 UTC.
         pinterest_rejected: Pinterest's own 429 (its rate limit), with Pinterest's reason.
       x-error-codes: [rate_limited, monthly_limit_reached, daily_limit_reached, x_limit_reached, x_link_limit_reached, daily_attempts_exceeded, pinterest_rejected]
@@ -2354,7 +2378,10 @@ components:
         stopped our request; nothing went out. TOKEN_REFRESH_FAILED (TikTok): the TikTok sign-in could
         not be renewed just now (another request was renewing it, TikTok did not answer the renewal
         properly, or the fault was ours); wait a few minutes, then send the same request again.
-      x-error-codes: [caller_check_unavailable, schedule_check_unavailable, idempotency_unavailable, dry_run_unavailable, skool_unavailable, x_unavailable, TOKEN_REFRESH_FAILED]
+        temporarily_unavailable (LinkedIn, a PDF): we could not finish one of our own checks just now. It
+        carries Retry-After 60 and retry_after_seconds 60: send the same request again then. History keeps
+        this try as failed.
+      x-error-codes: [caller_check_unavailable, schedule_check_unavailable, idempotency_unavailable, dry_run_unavailable, skool_unavailable, x_unavailable, TOKEN_REFRESH_FAILED, temporarily_unavailable]
       headers:
         Retry-After:
           $ref: '#/components/headers/RetryAfter'
@@ -2551,7 +2578,7 @@ components:
         dryRun:
           type: boolean
           description: >-
-            true: check this post and send nothing (every check a publish makes; a Skool post's files are
+            true: check this post and send nothing (not every check a publish makes is run; a Skool post's files are
             read only when it is sent; the answer is 200 with dry_run true, and it is not counted in the
             key's request count). false or absent: publish.
             Also read as dry_run, and inside post; a dry run may send the post as validate instead of
@@ -3348,6 +3375,7 @@ components:
         caller_check_unavailable: [retry_after_seconds]
         schedule_check_unavailable: [retry_after_seconds]
         dry_run_unavailable: [retry_after_seconds]
+        temporarily_unavailable: [retry_after_seconds]
         cancel_unconfirmed: [retry_after_seconds]
       description: >-
         REST refusals carry code, message and, for a plan refusal, upgrade_url, plus the facts of the
@@ -3467,7 +3495,7 @@ components:
         health:
           type: string
           x-known-values: [ready, reconnect_required, unknown]
-          description: ready = it can post now (a sign-in the network renews by itself on the next post included); reconnect_required = reconnect it on the Connections page.
+          description: ready = it can post now (a sign-in we renew on the next post included); reconnect_required = reconnect it on the Connections page.
         access_expires_at:
           type: [string, 'null']
           format: date-time
@@ -4499,8 +4527,12 @@ components:
         request again (the same body and the same Idempotency-Key). Cap the tries and the total wait.
       resend_once_with_key: >-
         The outcome may not be known. Send the identical request once more ONLY when it carried an
-        Idempotency-Key (an answer we kept is replayed; a failure the network reported is sent afresh,
-        as History's Retry would). Without a key, check History (GET /posts) instead.
+        Idempotency-Key (an answer we kept is replayed; a failure the network reported with its own
+        code is sent afresh, as History's Retry would). TikTok's upload_worker_failed and
+        no_publish_id are sent afresh too, although TikTok may already have the post: look at the
+        TikTok account first, and send it once more only if the post is not there. Without a key,
+        check History (GET /posts) and the network itself instead: History can show the post as
+        failed even when the network has it.
       never: >-
         The same request cannot succeed now, so do not resend it as it is. Change it, wait for
         resets_at, or first do what the answer's next_step says where it has one (upload_incomplete:
@@ -4524,6 +4556,7 @@ components:
       cancel_unconfirmed: wait_and_resend
       skool_unavailable: wait_and_resend
       x_unavailable: wait_and_resend
+      temporarily_unavailable: wait_and_resend
       platform_error: resend_once_with_key
       server_error: resend_once_with_key
       upload_worker_failed: resend_once_with_key

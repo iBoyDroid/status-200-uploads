@@ -151,13 +151,13 @@ def sync_detailed(
     with a fresh token: 200 with renewed true, and nothing is reserved twice.
 
     Paid plans only: Free and an unknown plan are refused with 403 plan_limit_reached before anything is
-    reserved (upload the file in the dashboard, Media, which every plan can use). One daily budget per
-    account and UTC day counts every upload link (from any key or app) and the URL imports of connected
-    AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25 GB, Expert and Agency 100 GB; uploading in the
-    dashboard has no daily budget. A link holds its size until it closes, and bytes that arrived still
-    count when the check refuses them or the upload is cancelled. Per account: 10 uploads open at once,
-    20 new links in 10 minutes and 100 a day, and 60 upload-link calls a minute (new links, tokens,
-    complete and cancel together).
+    reserved (upload an image or a video in the dashboard, Media, which every plan can use). One daily
+    budget per account and UTC day counts every upload link (from any key or app) and the URL imports of
+    connected AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25 GB, Expert and Agency 100 GB;
+    uploading in the dashboard has no daily budget. A link holds its size until it closes, and bytes
+    that arrived still count when the check refuses them or the upload is cancelled. Per account: 10
+    uploads open at once, 20 new links in 10 minutes and 100 a day, and 60 upload-link calls a minute
+    (new links, tokens, complete and cancel together).
 
     These answers also carry next_step (what to do next, in a sentence) and most refusals retry
     ("never", or "after_reset" for a budget that frees at 00:00 UTC), because the AI connector reads the
@@ -220,13 +220,13 @@ def sync(
     with a fresh token: 200 with renewed true, and nothing is reserved twice.
 
     Paid plans only: Free and an unknown plan are refused with 403 plan_limit_reached before anything is
-    reserved (upload the file in the dashboard, Media, which every plan can use). One daily budget per
-    account and UTC day counts every upload link (from any key or app) and the URL imports of connected
-    AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25 GB, Expert and Agency 100 GB; uploading in the
-    dashboard has no daily budget. A link holds its size until it closes, and bytes that arrived still
-    count when the check refuses them or the upload is cancelled. Per account: 10 uploads open at once,
-    20 new links in 10 minutes and 100 a day, and 60 upload-link calls a minute (new links, tokens,
-    complete and cancel together).
+    reserved (upload an image or a video in the dashboard, Media, which every plan can use). One daily
+    budget per account and UTC day counts every upload link (from any key or app) and the URL imports of
+    connected AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25 GB, Expert and Agency 100 GB;
+    uploading in the dashboard has no daily budget. A link holds its size until it closes, and bytes
+    that arrived still count when the check refuses them or the upload is cancelled. Per account: 10
+    uploads open at once, 20 new links in 10 minutes and 100 a day, and 60 upload-link calls a minute
+    (new links, tokens, complete and cancel together).
 
     These answers also carry next_step (what to do next, in a sentence) and most refusals retry
     ("never", or "after_reset" for a budget that frees at 00:00 UTC), because the AI connector reads the
@@ -284,13 +284,13 @@ async def asyncio_detailed(
     with a fresh token: 200 with renewed true, and nothing is reserved twice.
 
     Paid plans only: Free and an unknown plan are refused with 403 plan_limit_reached before anything is
-    reserved (upload the file in the dashboard, Media, which every plan can use). One daily budget per
-    account and UTC day counts every upload link (from any key or app) and the URL imports of connected
-    AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25 GB, Expert and Agency 100 GB; uploading in the
-    dashboard has no daily budget. A link holds its size until it closes, and bytes that arrived still
-    count when the check refuses them or the upload is cancelled. Per account: 10 uploads open at once,
-    20 new links in 10 minutes and 100 a day, and 60 upload-link calls a minute (new links, tokens,
-    complete and cancel together).
+    reserved (upload an image or a video in the dashboard, Media, which every plan can use). One daily
+    budget per account and UTC day counts every upload link (from any key or app) and the URL imports of
+    connected AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25 GB, Expert and Agency 100 GB;
+    uploading in the dashboard has no daily budget. A link holds its size until it closes, and bytes
+    that arrived still count when the check refuses them or the upload is cancelled. Per account: 10
+    uploads open at once, 20 new links in 10 minutes and 100 a day, and 60 upload-link calls a minute
+    (new links, tokens, complete and cancel together).
 
     These answers also carry next_step (what to do next, in a sentence) and most refusals retry
     ("never", or "after_reset" for a budget that frees at 00:00 UTC), because the AI connector reads the
@@ -351,13 +351,13 @@ async def asyncio(
     with a fresh token: 200 with renewed true, and nothing is reserved twice.
 
     Paid plans only: Free and an unknown plan are refused with 403 plan_limit_reached before anything is
-    reserved (upload the file in the dashboard, Media, which every plan can use). One daily budget per
-    account and UTC day counts every upload link (from any key or app) and the URL imports of connected
-    AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25 GB, Expert and Agency 100 GB; uploading in the
-    dashboard has no daily budget. A link holds its size until it closes, and bytes that arrived still
-    count when the check refuses them or the upload is cancelled. Per account: 10 uploads open at once,
-    20 new links in 10 minutes and 100 a day, and 60 upload-link calls a minute (new links, tokens,
-    complete and cancel together).
+    reserved (upload an image or a video in the dashboard, Media, which every plan can use). One daily
+    budget per account and UTC day counts every upload link (from any key or app) and the URL imports of
+    connected AI apps: Beginner 2 GB, Apprentice 10 GB, Skilled 25 GB, Expert and Agency 100 GB;
+    uploading in the dashboard has no daily budget. A link holds its size until it closes, and bytes
+    that arrived still count when the check refuses them or the upload is cancelled. Per account: 10
+    uploads open at once, 20 new links in 10 minutes and 100 a day, and 60 upload-link calls a minute
+    (new links, tokens, complete and cancel together).
 
     These answers also carry next_step (what to do next, in a sentence) and most refusals retry
     ("never", or "after_reset" for a budget that frees at 00:00 UTC), because the AI connector reads the
